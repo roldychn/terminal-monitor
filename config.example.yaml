@@ -1,0 +1,64 @@
+refresh:
+  ui_repaint_seconds: 0.25
+  default_interval_seconds: 1
+  stale_after_multiplier: 2
+  min_interval_seconds: 0.25
+  max_interval_seconds: 60
+
+hosts:
+  spark:
+    label: "Remote GPU"
+    host: "spark.local"
+    ssh_user: null
+    ssh_timeout_seconds: 5
+    poll_interval_seconds: 2
+  workstation:
+    label: "Workstation"
+    local: true
+    poll_interval_seconds: 1
+    disk_paths:
+      - "/"
+
+services:
+  rag:
+    enabled: true
+    label: "RAG"
+    required: false
+    local_url: "http://127.0.0.1:7861/api/status"
+    timeout_seconds: 5
+  flux:
+    enabled: true
+    label: "Image"
+    required: false
+    ssh_host: "spark.local"
+    ssh_user: null
+    local_url: "http://127.0.0.1:8188/api/status"
+    timeout_seconds: 5
+  vllm:
+    base_url: "http://127.0.0.1:8000"
+    models_path: "/v1/models"
+    metrics_path: "/metrics"
+    timeout_seconds: 2
+    poll_interval_seconds: 1
+
+codex:
+  sessions_dir: "~/.codex/sessions"
+  profile_sessions_glob: "~/.hermes/profiles/codex-*/sessions/*.json"
+  timezone: "UTC"
+  poll_interval_seconds: 5
+  pricing:
+    currency: "USD"
+    input_per_million: null
+    cached_input_per_million: null
+    output_per_million: null
+    reasoning_output_per_million: null
+
+thresholds:
+  gpu_util_percent: {warn: 85, critical: 95}
+  gpu_temp_c: {warn: 75, critical: 85}
+  gpu_mem_percent: {warn: 85, critical: 95}
+  cpu_percent: {warn: 80, critical: 95}
+  mem_percent: {warn: 80, critical: 92}
+  disk_percent: {warn: 80, critical: 90}
+  vllm_queue_size: {warn: 1, critical: 5}
+  vllm_ttft_seconds: {warn: 2.0, critical: 5.0}

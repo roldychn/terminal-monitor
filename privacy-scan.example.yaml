@@ -1,0 +1,38 @@
+scan:
+  max_file_bytes: 524288
+  include_extensions:
+    - ".md"
+    - ".py"
+    - ".txt"
+    - ".yaml"
+    - ".yml"
+    - ".json"
+  exclude_dirs:
+    - ".git"
+    - ".venv"
+    - ".pytest_cache"
+    - ".ruff_cache"
+    - "__pycache__"
+  exclude_files:
+    - "config.yaml"
+    - "tests/test_privacy_scan.py"
+
+regex:
+  enabled: true
+  allowlist_regex:
+    - "\\b127\\.0\\.0\\.1\\b"
+
+transformers:
+  model: "openai/privacy-filter"
+  device: "auto"
+  aggregation_strategy: "simple"
+  min_score: 0.60
+  labels:
+    - "account_number"
+    - "private_address"
+    - "private_email"
+    - "private_person"
+    - "private_phone"
+    - "private_url"
+    - "private_date"
+    - "secret"

@@ -1,0 +1,4 @@
+include config.example.yaml privacy-scan.example.yaml
+include requirements*.txt
+recursive-include scripts *.py
+recursive-include tests *.py

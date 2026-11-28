@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68,<81"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "terminal-monitor"
+version = "0.1.0"
+description = "Read-only Linux terminal dashboard for local AI infrastructure"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+authors = [{name = "Roldychn"}]
+dependencies = ["rich>=13.7,<16", "psutil>=5.9,<8", "PyYAML>=6.0,<7"]
+classifiers = [
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Monitoring",
+]
+
+[project.optional-dependencies]
+textual = ["textual>=0.84,<8"]
+dev = ["pytest>=8,<10", "build>=1,<2", "ruff>=0.8,<1"]
+
+[project.scripts]
+terminal-monitor = "terminal_monitor.monitor:main"
+
+[project.urls]
+Repository = "https://github.com/roldychn/terminal-monitor"
+Issues = "https://github.com/roldychn/terminal-monitor/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
